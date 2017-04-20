@@ -1,1 +1,1 @@
-![Build Status](http://jenkins.oact.inaf.it:8080/job/Caesar/badge/icon)Welcome to the ska wiki!
+<a href='http://jenkins.oact.inaf.it:8080/me/my-views/view/All/job/SKA/job/CAESAR/'><img src='http://jenkins.oact.inaf.it:8080/buildStatus/icon?job=SKA/CAESAR'></a>
