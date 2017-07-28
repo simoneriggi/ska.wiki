@@ -93,4 +93,4 @@ Now compile and execute the program:
     $ g++ -std=c++11 -g -o MySimpleApplication MySimpleApplication.cc -I`root-config --incdir` `pkg-config $OPENCV_DIR/lib/pkgconfig/opencv.pc --cflags` -I[path-to-CAESAR-headers] `root-config --libs` `pkg-config $OPENCV_DIR/lib/pkgconfig/opencv.pc --libs` -L[path-to-CAESAR-lib-dir] -lImg    
     $ ./MySimpleApplication    
 
-That's it!
+That's it! See the Tutorial section for more examples.
