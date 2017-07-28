@@ -9,12 +9,17 @@ CAESAR library is built upon the ROOT framework and can be used in Linux OS (in 
 
 If you have worked with ROOT you will find these guidelines familiar.
 
-## **1. Using CAESAR from the ROOT CLI **
+## **1. Using CAESAR from the ROOT CLI**
 CAESAR generates dictionaries for all relevant classes, including the `Img` class. This enables to use the CAESAR classes in the ROOT CLI. To do that you should put these lines in your `.rootlogon.C` file.   
 
     gSystem->Load("[path to CAESAR libImg.so]");  
     gROOT->ProcessLine(".include [path to CAESAR include dir]");    
     gInterpreter->AddIncludePath("[path to CAESAR include dir]");	 
+
+Additionally add CAESAR library (_libImg.so_) and dictionary path (_ClassDictionary_rdict.pcm_) to your LD_LIBRARY_PATH environment variable:
+    
+    //e.g. for Bash shell
+    export LD_LIBRARY= $LD_LIBRARY_PATH:[path-to-CAESAR-lib]:[path-to-CAESAR-dict-file]
 
 The `.rootlogon.C` is loaded every time the ROOT console is started from Linux prompt. At this point you can use CAESAR inside ROOT. For example:
 
@@ -29,4 +34,31 @@ The `.rootlogon.C` is loaded every time the ROOT console is started from Linux p
 
 This is good for simple tasks or for drawing stuff. For more complex tasks, you should actually write macros or higher level classes/applications using CAESAR API, like it is briefly discussed below and done in the provided examples in the Tutorial section.   
 
-## **2. Using CAESAR from the ROOT CLI **
+## **2. Using CAESAR in ROOT macros**
+ROOT macros are simply C/C++ code run by the ROOT interpreter. Once you have followed the configuration steps illustrated in the previous paragraph you should be able to run a macro using CAESAR objects in ROOT. Let's prepare a simple macro (file named _MyMacro.C_) below:   
+
+   //== MyMacro.C ==
+   #include <Img.h> //needed when compiling the macro 
+   void MyMacro() {
+     Img* img= new Img("myimage","myimage",100,0,100,100,0,100);//create a new image    
+     img->FillPixel(1,1,10);//fill pixel 
+     img->Draw("COLZ");//draw image  
+     // etc etc...   
+   }
+
+To execute this macro in ROOT you can do the following:
+
+    //Run from Linux prompt
+    $ root MyMacro.C
+
+    //Run from the ROOT prompt
+    root [0] .x MyMacro.C
+
+    //Compile the macro and run from the ROOT prompt
+    root [0] .L MyMacro.C+
+    root [0] MyMacro()
+
+We refer the reader to the ROOT manual for more details on running macros, passing arguments to them, etc.
+
+
+
