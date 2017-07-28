@@ -1,28 +1,11 @@
-# Using CAESAR
+# CAESAR Examples
 
-I managed to build the project with success and now what should I do?   
-Here you find some examples. 
+In this wiki section you find some guidance on how to run the examples provided with CAESAR:
 
-## **1. Configuration**
-CAESAR uses the ROOT framework and generates dictionaries for all relevant classes, including the `Img` class. This enables to use the CAESAR classes in the ROOT CLI. To do that you should put these lines in your `.rootlogon.C` file.   
+1. Estimating the background and noise map from an image
+2. Extracting compact and extended sources present in an image 
 
-    gSystem->Load("[path to CAESAR libImg.so]");  
-    gROOT->ProcessLine(".include [path to CAESAR include dir]");    
-    gInterpreter->AddIncludePath("[path to CAESAR include dir]");	 
-
-The `.rootlogon.C` is loaded every time the ROOT console is started. At this point you can use CAESAR inside ROOT. For example:
-
-   //Open the ROOT console from Linux prompt
-   $ root  
-
-   // Inside the ROOT console
-   Img* img= new Img("myimage","myimage",100,0,100,100,0,100);//create a new image    
-   img->FillPixel(1,1,10);//fill pixel   
-   // etc etc...   
-
-This is good for simple tasks or for drawing stuff. For more complex tasks, you should actually write macros or higher level classes using CAESAR API, like it is currently done in the provided examples described in the following sections.   
-
-## **2. Computing the background and noise maps**
+## **1. Computing the background and noise maps**
 Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.**   
 You can use the executable _FindBackground_ built in the main CAESAR directory:    
 
