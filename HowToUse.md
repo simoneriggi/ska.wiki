@@ -1,4 +1,4 @@
-# How to use CAESAR?
+# **How to use CAESAR?**
 
 I managed to build the project with success and now what should I do?   
 CAESAR library is built upon the ROOT framework and can be used in Linux OS (in principle usable also in MacOS but not tested) in different ways for simple tasks as well to build more complex applications:   
@@ -23,28 +23,33 @@ Additionally add CAESAR library (_libImg.so_) and dictionary path (_ClassDiction
 
 The `.rootlogon.C` is loaded every time the ROOT console is started from Linux prompt. At this point you can use CAESAR inside ROOT. For example:
 
-   //Open the ROOT console from Linux prompt
-   $ root  
+    
+    //Open the ROOT console from Linux prompt
+    $ root   
 
-   // Inside the ROOT console
-   Img* img= new Img("myimage","myimage",100,0,100,100,0,100);//create a new image    
-   img->FillPixel(1,1,10);//fill pixel 
-   img->Draw("COLZ");//draw image  
-   // etc etc...   
+    // Inside the ROOT console    
+    root [0] Img* img= new Img("myimage","myimage",100,0,100,100,0,100);//create a new image      
+    root [1] img->FillPixel(1,1,10);//fill pixel    
+    root [2] img->Draw("COLZ");//draw image    
+    // etc etc...     
+    
 
 This is good for simple tasks or for drawing stuff. For more complex tasks, you should actually write macros or higher level classes/applications using CAESAR API, like it is briefly discussed below and done in the provided examples in the Tutorial section.   
 
 ## **2. Using CAESAR in ROOT macros**
 ROOT macros are simply C/C++ code run by the ROOT interpreter. Once you have followed the configuration steps illustrated in the previous paragraph you should be able to run a macro using CAESAR objects in ROOT. Let's prepare a simple macro (file named _MyMacro.C_) below:   
-
-   //== MyMacro.C ==
-   #include <Img.h> //needed when compiling the macro 
-   void MyMacro() {
-     Img* img= new Img("myimage","myimage",100,0,100,100,0,100);//create a new image    
-     img->FillPixel(1,1,10);//fill pixel 
-     img->Draw("COLZ");//draw image  
-     // etc etc...   
-   }
+    
+    
+    //== MyMacro.C ==    
+    #include <Img.h> //needed when compiling the macro     
+     
+    void MyMacro() {     
+       Img* img= new Img("myimage","myimage",100,0,100,100,0,100);//create a new image       
+       img->FillPixel(1,1,10);//fill pixel     
+       img->Draw("COLZ");//draw image    
+       // etc etc...     
+    }    
+     
 
 To execute this macro in ROOT you can do the following:
 
@@ -56,7 +61,7 @@ To execute this macro in ROOT you can do the following:
 
     //Compile the macro and run from the ROOT prompt
     root [0] .L MyMacro.C+
-    root [0] MyMacro()
+    root [1] MyMacro()
 
 We refer the reader to the ROOT manual for more details on running macros, passing arguments to them, etc.
 
