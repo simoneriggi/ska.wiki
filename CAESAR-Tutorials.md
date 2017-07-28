@@ -54,7 +54,29 @@ You can access (read, plot, manipulate) these maps using ROOT CLI or macros. if 
     //Do whatever you want with Img API, e.g. compute & print stats    
     zmap->ComputeStats(true,false,true);   
     zmap->DumpStats();   
-    
+   
+The images below show the results of the background finder run on a sample image provided in this repository (`data/ScorpioSNRField.fits`). 
+
+<a style='text-decoration: none; color: black;'>
+  <div width="100" text-align="center"> <strong>Input image (units: mJy/beam)</strong> </div> 
+  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField.jpg' width="300" height="268">  
+</a>
+
+<a style='text-decoration: none; color: black;'>
+  <div width="100" text-align="center"> <strong>Background map (units: mJy/beam)</strong> </div> 
+  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_BkgMap.jpg' width="300" height="268">  
+</a>
+
+<a style='text-decoration: none; color: black;'>
+  <div width="100" text-align="center"> <strong>Noise map (units: mJy/beam)</strong> </div> 
+  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField.jpg' width="300" height="268">  
+</a>
+
+<a style='text-decoration: none; color: black;'>
+  <div width="100" text-align="center"> <strong>Significance map (units: nsigmas)</strong> </div> 
+  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField.jpg' width="300" height="268">  
+</a>
+
 ## **2. Extracting compact sources**
 Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object (with a name `FullImage`) in a ROOT file.    
 You can use the executable _FindSource_ built in the main CAESAR directory:    
