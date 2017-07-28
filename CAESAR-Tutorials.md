@@ -8,7 +8,7 @@ In this wiki section you find some guidance on how to run the examples provided 
 [4. Extracting extended sources present in an input image](#4-extracting-extended-sources)   
 
 ## **1. Computing the background and noise maps**
-Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object (with a name `FullImage`) in a ROOT file.  
+Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object in a ROOT file.  
 You can use the executable _FindBackground_ built in the main CAESAR directory:    
 
     $ ./FindBackground --config=[config file]
@@ -66,7 +66,7 @@ Noise map (units: mJy/beam) |  Significance Map (units: nsigmas)
 <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_NoiseMap.jpg' width="300" height="268">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_SignificanceMap.jpg' width="300" height="268">
 
 ## **2. Extracting compact sources**
-Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object (with a name `FullImage`) in a ROOT file.    
+Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object in a ROOT file.    
 You can use the executable _FindSource_ built in the main CAESAR directory:    
 
     $ ./FindSource --config=[config file]
