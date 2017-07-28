@@ -43,7 +43,8 @@ ROOT macros are simply C/C++ code run by the ROOT interpreter. Once you have fol
     //== MyMacro.C ==    
     #include <Img.h> //needed when compiling the macro     
      
-    void MyMacro() {     
+    void MyMacro() 
+    {     
        Img* img= new Img("myimage","myimage",100,0,100,100,0,100);//create a new image       
        img->FillPixel(1,1,10);//fill pixel     
        img->Draw("COLZ");//draw image    
@@ -65,5 +66,31 @@ To execute this macro in ROOT you can do the following:
 
 We refer the reader to the ROOT manual for more details on running macros, passing arguments to them, etc.
 
+## **3. Using CAESAR in C++ application**
+To use CAESAR library in your C++ application you just need to add the CAESAR headers (in the _include_ directory) in your compilation and link against CAESAR library (_libImg.so_). Let's prepare a simple C++ program (file named _MySimpleApplication.cc_:   
+
+    #include <Img.h>
+    #include <TApplication.h>//if you need to draw in ROOT canvas
+
+    int main(int argc, char **argv) 
+    {      
+      //Needed if you want interactivity and draw in ROOT (not needed for batch applications)    
+      TApplication* app= new TApplication("Application", 0, 0);
+       
+      Img* img= new Img("myimage","myimage",100,0,100,100,0,100);//create a new image    
+      img->FillPixel(1,1,10);//fill pixel 
+      img->Draw("COLZ");//draw image  
+      
+      //This will draw the image and suspend execution (remove in batch apps)
+      app->Run();
+       
+      return 0;
+    }
+    
+Now compile and execute the program:
 
 
+    $ g++ -std=c++11 -g -o MySimpleApplication MySimpleApplication.cc -I`root-config --incdir` `pkg-config $OPENCV_DIR/lib/pkgconfig/opencv.pc --cflags` -I[path-to-CAESAR-headers] `root-config --libs` `pkg-config $OPENCV_DIR/lib/pkgconfig/opencv.pc --libs` -L[path-to-CAESAR-lib-dir] -lImg    
+    $ ./MySimpleApplication    
+
+That's it!
