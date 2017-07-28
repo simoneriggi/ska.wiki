@@ -1,5 +1,5 @@
 # **Welcome to the SKA Tool Wiki**
-This repository included a collection of software tool developed for the SKA/ASKAP/SCORPIO projects.
+This repository includes a collection of software tools developed for the SKA/ASKAP/SCORPIO projects.
 
 ## **Resources**
 * **CAESAR**
