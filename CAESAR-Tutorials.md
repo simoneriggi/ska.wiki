@@ -2,10 +2,10 @@
 
 In this wiki section you find some guidance on how to run the examples provided with CAESAR:
 
-1. Estimating the background and noise map from an input image
-2. Extracting compact sources present in an input image  
-3. Producing a residual image from an input image with bright point-like sources filtered    
-4. Extracting extended sources present in an input image   
+[1. Estimating the background and noise map from an input image](#1-computing-the-background-and-noise-maps)    
+[2. Extracting compact sources present in an input image](#2-extracting-compact-sources)  
+[3. Producing a residual image from an input image with bright point-like sources filtered](#3-estimate-a-residual-image-with-bright-sources-filtered)    
+[4. Extracting extended sources present in an input image](#4-extracting-extended-sources)   
 
 ## **1. Computing the background and noise maps**
 Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object (with a name `FullImage`) in a ROOT file.  
@@ -155,4 +155,4 @@ You can use the executable _FindSource_ built in the main CAESAR directory:
     
 A sample (minimum) configuration file (_config_findResidualImg.cfg_) is provided in the `config` directory: 
 
-
+## **4. Extracting extended sources**
