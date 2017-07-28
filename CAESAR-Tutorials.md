@@ -2,11 +2,13 @@
 
 In this wiki section you find some guidance on how to run the examples provided with CAESAR:
 
-1. Estimating the background and noise map from an image
-2. Extracting compact and extended sources present in an image 
+1. Estimating the background and noise map from an input image
+2. Extracting compact sources present in an input image  
+3. Producing a residual image from an input image with bright point-like sources filtered    
+4. Extracting extended sources present in an input image   
 
 ## **1. Computing the background and noise maps**
-Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.**   
+Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object (with a name `FullImage`) in a ROOT file.  
 You can use the executable _FindBackground_ built in the main CAESAR directory:    
 
     $ ./FindBackground --config=[config file]
@@ -54,7 +56,7 @@ You can access (read, plot, manipulate) these maps using ROOT CLI or macros. if 
     zmap->DumpStats();   
     
 ## **2. Extracting compact sources**
-Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.**   
+Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object (with a name `FullImage`) in a ROOT file.    
 You can use the executable _FindSource_ built in the main CAESAR directory:    
 
     $ ./FindSource --config=[config file]
@@ -64,11 +66,12 @@ A sample (minimum) configuration file (_config_findCompactSources.cfg_) is provi
     #===================    
     #==    MAIN       ==     
     #===================    
-    inputFile   data/ScorpioFaintSNRField.fits     | Input image filename (ROOT or FITS)     
-    outputFile  CompactSourceOutput.root           | Output filename for storing sources (ROOT format)    
-    saveToFile  T                                  | Save results to output file (T/F)
-    saveImageToFile  F  2                          | Save image to output file: 1=input-image,2=source-residual-image,3=segmented-image (T/F,value)
-    isInteractive  F                               | Is interactive run (graphics enabled) (T/F)    
+    inputFile   input.fits                    | Input image filename (ROOT or FITS)     
+    outputFile  output.root                   | Output filename for storing sources (ROOT format)    
+    DS9CatalogFile  regions.reg  1            | DS9 region file (.reg) where to store source catalog and region format (1=contour,2=ellipse)
+    saveToFile  T                             | Save results to output file (T/F)
+    saveImageToFile  F  2                     | Save image to output file: 1=input-image,2=source-residual-image,3=segmented-image (T/F,value)
+    isInteractive  F                          | Is interactive run (graphics enabled) (T/F)    
     ##      
     #======================    
     #==   BKG SETTINGS   ==    
@@ -100,13 +103,13 @@ A sample (minimum) configuration file (_config_findCompactSources.cfg_) is provi
 We have used here the same background settings used in the previous example. With the above configuration, after computing the significance map, the image is scanned for compact sources with a flood-fill algorithm, assuming a seed significance threshold of 5 sigmas and an aggregation threshold of 2.6 sigmas. A minimum number of pixels equal to 5 is considered in blob finding. No negative excess wrt background are searched. No nested sources are searched. No deblending step is performed over the detected sources.   
 A region file is created with the detected source as well as a ROOT file with full source information stored in the `SourceInfo` ROOT TTree. Each source in the tree is a `Source` object. You can view the original image with detected sources in DS9 as:
 
-    $ ds9 data/ScorpioFaintSNRField.fits -regions DS9CompactSourceRegions.reg
+    $ ds9 input.fits -regions regions.reg
  
 Alternatively you can get full access to each source info (parameters, contours, etc) from the ROOT tree (using macros, CLI, etc). For example, the following code get access to all detected sources and dump some parameters:    
     
     {     
       //Open output file with source finding results    
-      TFile* f= new TFile("CompactSourceOutput.root","READ");
+      TFile* f= new TFile("output.root","READ");
 
       //Get access to source data tree    
       TTree* data= (TTree*)f->Get("SourceInfo");     
@@ -127,4 +130,13 @@ Alternatively you can get full access to each source info (parameters, contours,
          //...     
       }    
     }
+
+## **3. Estimate a residual image with bright sources filtered**
+Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.**   
+You can use the executable _FindSource_ built in the main CAESAR directory:    
+
+    $ ./FindSource --config=[config file]
+    
+A sample (minimum) configuration file (_config_findResidualImg.cfg_) is provided in the `config` directory: 
+
 
