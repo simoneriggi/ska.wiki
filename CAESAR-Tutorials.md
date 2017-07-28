@@ -53,5 +53,19 @@ You can access (read, plot, manipulate) these maps using ROOT CLI or macros. if 
     zmap->ComputeStats(true,false,true);   
     zmap->DumpStats();   
     
+## **2. Extracting compact sources**
+Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.**   
+You can use the executable _FindSource_ built in the main CAESAR directory:    
 
+    $ ./FindSource --config=[config file]
+    
+A sample configuration file (_config_findCompactSources.cfg_) is provided in the `config` directory: 
 
+    #===================    
+    #==    MAIN       ==     
+    #===================    
+    inputFile   data/ScorpioFaintSNRField.fits     | Input image filename (ROOT or FITS)     
+    outputFile  CompactSourceOutput.root           | Output filename for storing sources (ROOT format)    
+    saveToFile  T                                  | Save results to output file (T/F)
+    saveImageToFile  F  2                          | Save image to output file: 1=input-image,2=source-residual-image,3=segmented-image (T/F,value)
+    # 
