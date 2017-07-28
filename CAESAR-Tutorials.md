@@ -1,4 +1,4 @@
-# CAESAR Examples
+# **CAESAR Examples**
 
 In this wiki section you find some guidance on how to run the examples provided with CAESAR:
 
@@ -57,25 +57,13 @@ You can access (read, plot, manipulate) these maps using ROOT CLI or macros. if 
    
 The images below show the results of the background finder run on a sample image provided in this repository (`data/ScorpioSNRField.fits`). 
 
-<a style='text-decoration: none; color: black;'>
-  <div width="100" text-align="center"> <strong>Input image (units: mJy/beam)</strong> </div> 
-  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField.jpg' width="300" height="268">  
-</a>
+Input image (units: mJy/beam) |  Bkg map (units: mJy/beam)  
+:-------------------------:|:-------------------------:
+<img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField.jpg' width="300" height="268">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_BkgMap.jpg' width="300" height="268"> 
 
-<a style='text-decoration: none; color: black;'>
-  <div width="100" text-align="center"> <strong>Background map (units: mJy/beam)</strong> </div> 
-  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_BkgMap.jpg' width="300" height="268">  
-</a>
-
-<a style='text-decoration: none; color: black;'>
-  <div width="100" text-align="center"> <strong>Noise map (units: mJy/beam)</strong> </div> 
-  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField.jpg' width="300" height="268">  
-</a>
-
-<a style='text-decoration: none; color: black;'>
-  <div width="100" text-align="center"> <strong>Significance map (units: nsigmas)</strong> </div> 
-  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField.jpg' width="300" height="268">  
-</a>
+Noise map (units: mJy/beam) |  Significance Map (units: nsigmas)
+:-------------------------:|:-------------------------:
+<img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_NoiseMap.jpg' width="300" height="268">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_SignificanceMap.jpg' width="300" height="268">
 
 ## **2. Extracting compact sources**
 Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object (with a name `FullImage`) in a ROOT file.    
@@ -127,7 +115,13 @@ A region file is created with the detected source as well as a ROOT file with fu
 
     $ ds9 input.fits -regions regions.reg
  
-Alternatively you can get full access to each source info (parameters, contours, etc) from the ROOT tree (using macros, CLI, etc). For example, the following code get access to all detected sources and dump some parameters:    
+The image below shows the compact sources detected in the sample field 
+
+Input image + Compact sources  
+:-------------------------:
+<img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_CompactSources.jpg' width="500" height="575">   
+
+You can also get full access to detailed source info (parameters, contours, etc) from the ROOT output file using macros, CLI, etc. Source info is stored in the `SourceInfo` ROOT tree. For example, the following code get access to all detected sources and dump main source parameters:    
     
     {     
       //Open output file with source finding results    
