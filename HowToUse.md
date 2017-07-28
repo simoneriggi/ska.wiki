@@ -66,7 +66,7 @@ To execute this macro in ROOT you can do the following:
 
 We refer the reader to the ROOT manual for more details on running macros, passing arguments to them, etc.
 
-## **3. Using CAESAR in C++ application**
+## **3. Using CAESAR in C++ applications**
 To use CAESAR library in your C++ application you just need to add the CAESAR headers (in the _include_ directory) in your compilation and link against CAESAR library (_libImg.so_). Let's prepare a simple C++ program (file named _MySimpleApplication.cc_:   
 
     #include <Img.h>
