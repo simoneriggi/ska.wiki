@@ -59,7 +59,7 @@ You can use the executable _FindSource_ built in the main CAESAR directory:
 
     $ ./FindSource --config=[config file]
     
-A sample configuration file (_config_findCompactSources.cfg_) is provided in the `config` directory: 
+A sample (minimum) configuration file (_config_findCompactSources.cfg_) is provided in the `config` directory: 
 
     #===================    
     #==    MAIN       ==     
@@ -68,4 +68,63 @@ A sample configuration file (_config_findCompactSources.cfg_) is provided in the
     outputFile  CompactSourceOutput.root           | Output filename for storing sources (ROOT format)    
     saveToFile  T                                  | Save results to output file (T/F)
     saveImageToFile  F  2                          | Save image to output file: 1=input-image,2=source-residual-image,3=segmented-image (T/F,value)
-    # 
+    isInteractive  F                               | Is interactive run (graphics enabled) (T/F)    
+    ##      
+    #======================    
+    #==   BKG SETTINGS   ==    
+    #======================    
+    useLocalBkg  T                | Use local background calculation instead of global bkg (T/F)     
+    localBkgMethod  1             | Local background method (1=Grid, 2=Superpixel)    
+    bkgEstimator  2               | Background estimator (1=Mean,2=Median,3=Robust,4=RobustSimple,5=naive,6=BiWeight,7=ClippedMedian)    
+    localBkgBoxSize  90  90       | Size of local background box in pixels    
+    localBkgGridSize  18  18      | Size of local background grid in pixels used for bkg interpolation    
+    ##
+    #=======================      
+    #==   SOURCE FINDING  ==   
+    #=======================    
+    searchBrightSources  T         | Search bright sources (T/F)
+    searchFaintSources  F          | Search faint sources after bright source search (T/F)        
+    searchNestedSources  F         | Search for nested sources inside candidates tagged as extended (T/F)     
+    searchExtendedSources  F       | Search extended sources after bright source removal (T/F)     
+    ###
+    ### COMPACT SOURCE SEARCH ####     
+    minNPix  5                     | Minimum number of pixel to consider a source (value)   
+    seedBrightThr  5               | Seed threshold (in nsigmas) in flood-filling algo for bright source extraction (value)    
+    mergeThr  2.6                  | Merge threshold (in nsigmas) in flood filling algo for bright/faint source extraction (value)
+    searchNegativeExcess  F        | Search compact source with negative excess (holes) (T/F)
+    ##  
+    ### SOURCE DEBLENDING ####    
+    deblendSources  F  0  6                     | Perform source deblending (T/F,curv thr, min npix)    
+    ## 
+    
+We have used here the same background settings used in the previous example. With the above configuration, after computing the significance map, the image is scanned for compact sources with a flood-fill algorithm, assuming a seed significance threshold of 5 sigmas and an aggregation threshold of 2.6 sigmas. A minimum number of pixels equal to 5 is considered in blob finding. No negative excess wrt background are searched. No nested sources are searched. No deblending step is performed over the detected sources.   
+A region file is created with the detected source as well as a ROOT file with full source information stored in the `SourceInfo` ROOT TTree. Each source in the tree is a `Source` object. You can view the original image with detected sources in DS9 as:
+
+    $ ds9 data/ScorpioFaintSNRField.fits -regions DS9CompactSourceRegions.reg
+ 
+Alternatively you can get full access to each source info (parameters, contours, etc) from the ROOT tree (using macros, CLI, etc). For example, the following code get access to all detected sources and dump some parameters:    
+    
+    {     
+      //Open output file with source finding results    
+      TFile* f= new TFile("CompactSourceOutput.root","READ");
+
+      //Get access to source data tree    
+      TTree* data= (TTree*)f->Get("SourceInfo");     
+
+      Source* source= 0;    
+      data->SetBranchAddress("Source",&source);    
+      
+      //Loop over all detected sources    
+      for(int i=0;i<data->GetEntries();i++)
+      {
+         //Get i-th source   
+         data->GetEntry(i);    
+
+         //Dump source info    
+         source->Dump();      
+
+         //Do other stuff with i-th source object      
+         //...     
+      }    
+    }
+
