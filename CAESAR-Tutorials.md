@@ -257,10 +257,19 @@ A sample (minimum) configuration file (_config_findExtendedSources.cfg_) is prov
     #==================================    
     #==    SP SEGMENTATION OPTIONS   ==    
     #==================================
-    ### SUPERPIXEL PARTITION
+    ### SUPERPIXEL GENERATION 
     spInitPars  20  1  10            | Initial SuperPixel partition pars: SIZE, REGULARIZ, MINAREA (value,value,value)   
     useCurvatureInSPMerging  T       | Use curvature in superpixel distance calculation (T/F)
     ##    
+    ### SUPERPIXEL MERGING
+    ## SP Merging options
+    spHierMergingPars  1  0.3  0.5  3           | Hierarch algo pars: MIN_SEGMENTS, MERGING_RATIO, DIST_REGULARIZATION, DIST_THRESHOLD es 0.25 (value,value,value,value)   
+    spHierMergingMaxDissRatio  1000  1.05       | Maximum mutual dissimilarity among regions for merging 1st and 2nd neighbors es. 1.15 (value)    
+    spMergingEdgeModel  2                       | Edge model (1=Kirsch,2=Chan-Vese) (value)    
+    use2ndNeighborsInSPMerging  T               | Use 2nd-order neighbors in superpixel merging (T/F)    
+    usePixelRatioCut  T  0.4                    | Use pixel ratio to tag background regions (if npix/npixtot>cut)  (T/F,value)    
+    tagSignificantSP  T  1  0.5                 | Tag significant superpixels if fraction of significant subregions is above cut (1=saliency,2=Mahalanobis) (T/F,method,cut)    
+    ##
     ### SALIENCY MAP    
     saliencyThrRatio  2.5  1.            | Saliency threshold ratio thr=<saliency>*ratio for signal and background (value)     
     saliencyImgThrRatio  1.                | Saliency threshold ratio thr=<img>*ratio to consider salient region as significant (excess) (value)
@@ -272,9 +281,19 @@ A sample (minimum) configuration file (_config_findExtendedSources.cfg_) is prov
     saliencyUseCurvatureMap  F             | Use curvature map in saliency map computation (T/F)      
     saliencyFilterThresholdFactor  0.7     | Saliency filter threshold in multi-reso combination (value)   
     saliencyNormalizationMode  2           | Saliency normalization (across scales) mode (1=fixThr,2=adaptThr,3=max,4=mean) (value)     
-
     ##    
-
+    #=========================================    
+    #==    CHAN-VESE SEGMENTATION OPTIONS   ==    
+    #=========================================    
+    cvTimeStepPar  0.01       | Chan-Vese time step par, i.e. 0.1 (value)
+    cvWindowSizePar  1        | Chan-Vese window size par, i.e. 1 (value)     
+    cvLambdaPar  1  2         | Chan-Vese lambda pars, i.e. 1-2 (value,value)    
+    cvMuPar  0.5              | Chan-Vese mu par, i.e 0.5 (value)    
+    cvNuPar  0                | Chan-Vese nu par, i.e. 0 (value)    
+    cvPPar  1                 | Chan-Vese p par, i.e. 1 (value)     
+    ###   
+    
+ 
 As can be seen from the config file, we applied an additional smoothing stage (in this case a guided filter) to the residual image. 
 
 
