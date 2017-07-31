@@ -7,7 +7,7 @@ In this wiki section you find some guidance on how to run the examples provided 
 [3. Producing a residual image from an input image with bright point-like sources filtered](#3-estimate-a-residual-image-with-bright-sources-filtered)    
 [4. Extracting extended sources present in an input image](#4-extracting-extended-sources)   
 
-## **1. Computing the background and noise maps**
+## **1. Estimating the background and noise maps**
 Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object in a ROOT file.  
 You can use the executable _FindBackground_ built in the main CAESAR directory:    
 
@@ -154,5 +154,60 @@ You can use the executable _FindSource_ built in the main CAESAR directory:
     $ ./FindSource --config=[config file]
     
 A sample (minimum) configuration file (_config_findResidualImg.cfg_) is provided in the `config` directory: 
+
+
+    #===================    
+    #==    MAIN       ==     
+    #===================    
+    inputFile   input.fits                    | Input image filename (ROOT or FITS)     
+    outputFile  output.root                   | Output filename for storing sources (ROOT format)    
+    DS9CatalogFile  regions.reg  1            | DS9 region file (.reg) where to store source catalog and region format (1=contour,2=ellipse)
+    saveToFile  T                             | Save results to output file (T/F)
+    saveImageToFile  F  2                     | Save image to output file: 1=input-image,2=source-residual-image,3=segmented-image (T/F,value)
+    isInteractive  F                          | Is interactive run (graphics enabled) (T/F)    
+    ##      
+    #======================    
+    #==   BKG SETTINGS   ==    
+    #======================    
+    useLocalBkg  T                | Use local background calculation instead of global bkg (T/F)     
+    localBkgMethod  1             | Local background method (1=Grid, 2=Superpixel)    
+    bkgEstimator  2               | Background estimator (1=Mean,2=Median,3=Robust,4=RobustSimple,5=naive,6=BiWeight,7=ClippedMedian)    
+    localBkgBoxSize  90  90       | Size of local background box in pixels    
+    localBkgGridSize  18  18      | Size of local background grid in pixels used for bkg interpolation    
+    ##
+    #=======================      
+    #==   SOURCE FINDING  ==   
+    #=======================    
+    searchBrightSources  T         | Search bright sources (T/F)
+    searchFaintSources  F          | Search faint sources after bright source search (T/F)        
+    searchNestedSources  T         | Search for nested sources inside candidates tagged as extended (T/F)     
+    searchExtendedSources  F       | Search extended sources after bright source removal (T/F)     
+    ###
+    ### COMPACT SOURCE SEARCH ####     
+    minNPix  5                     | Minimum number of pixel to consider a source (value)   
+    seedBrightThr  10              | Seed threshold (in nsigmas) in flood-filling algo for bright source extraction (value)    
+    mergeThr  2.6                  | Merge threshold (in nsigmas) in flood filling algo for bright/faint source extraction (value)
+    searchNegativeExcess  F        | Search compact source with negative excess (holes) (T/F)
+    peakThreshold  5               | Peak significance threshold for nested source search (value)
+    ##  
+    ### SOURCE DEBLENDING ####    
+    deblendSources  F  0  6        | Perform source deblending (T/F,curv thr, min npix)    
+    ##    
+    ### SOURCE RESIDUAL MAP ###    
+    dilateNestedSources  T         | Dilate sources nested inside bright sources (T/F)    
+    dilateKernelSize  21           | Size of kernel (odd) to be used in dilation operation (value)     
+    dilatedSourceType  2           | Type of bright sources to be dilated from the input image (-1=ALL,1=COMPACT,2=POINT-LIKE,3=EXTENDED)     
+    dilateSourceModel  1           | Dilate source model (1=bkg,2=mean,3=median)     
+    dilateRandomize  F  1          | Randomize dilation values (T/F, sigma value)     
+    ##   
+    ### SOURCE SELECTION ####     
+    applySourceSelection  T                     | Apply selection cuts to sources (T/F)     
+    tagPointSources  T                          | Tag sources as point-like if they pass some morphology cuts (T/F)     
+    sourceMinBoundingBox  2                     | Minimum bounding box cut (source tagged as bad if below this threshold) (value)    
+    pointSourceCircRatioThr  0.4                | Circular ratio threshold (source passes point-like cut if above this threshold) (value)     
+    pointSourceElongThr  0.7                    | Elongation threshold (source passes point-like cut if below this threshold (value)     
+    pointSourceEllipseAreaRatioThr  0.6  1.4    | Ellipse area ratio range (source passes point-like cut if within this range (value,value)    
+    pointSourceMaxNPix  300                     | Max number of pixels for point-like sources (source passes point-like cut if below this threshold) (value)     
+    ##    
 
 ## **4. Extracting extended sources**
