@@ -218,4 +218,17 @@ Input map with filtered sources |  Residual Map (units: mJy/beam)
 :-------------------------:|:-------------------------:
 <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_TaggedPointSources.jpg' width="300" height="268">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_ResidualImg.jpg' width="300" height="268">
 
-## **4. Extracting extended sources**
+## **4. Extracting extended and diffuse sources**
+To detect the extended and diffuse sources present in the input image used as example in the previous examples we consider the residual image with compact bright sources subtracted as the input image. 
+You can use the executable _FindSource_ built in the main CAESAR directory:    
+
+    $ ./FindSource --config=[config file]
+    
+A sample (minimum) configuration file (_config_findExtendedSources.cfg_) is provided in the `config` directory: 
+
+
+
+We apply also an additional pre-filter stage to this image, in this case a guided filter. 
+
+
+
