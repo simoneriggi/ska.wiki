@@ -262,7 +262,6 @@ A sample (minimum) configuration file (_config_findExtendedSources.cfg_) is prov
     useCurvatureInSPMerging  T       | Use curvature in superpixel distance calculation (T/F)
     ##    
     ### SUPERPIXEL MERGING
-    ## SP Merging options
     spHierMergingPars  1  0.3  0.5  3           | Hierarch algo pars: MIN_SEGMENTS, MERGING_RATIO, DIST_REGULARIZATION, DIST_THRESHOLD es 0.25 (value,value,value,value)   
     spHierMergingMaxDissRatio  1000  1.05       | Maximum mutual dissimilarity among regions for merging 1st and 2nd neighbors es. 1.15 (value)    
     spMergingEdgeModel  2                       | Edge model (1=Kirsch,2=Chan-Vese) (value)    
