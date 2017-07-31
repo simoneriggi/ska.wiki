@@ -2,10 +2,10 @@
 
 In this wiki section you find some guidance on how to run the examples provided with CAESAR:
 
-[1. Estimating the background and noise map from an input image](#1-computing-the-background-and-noise-maps)    
+[1. Estimating the background and noise map from an input image](#1-estimating-the-background-and-noise-maps)    
 [2. Extracting compact sources present in an input image](#2-extracting-compact-sources)  
 [3. Producing a residual image from an input image with bright point-like sources filtered](#3-estimate-a-residual-image-with-bright-sources-filtered)    
-[4. Extracting extended sources present in an input image](#4-extracting-extended-sources)   
+[4. Extracting extended sources present in an input image](#4-extracting-extended-and-diffuse-sources)   
 
 ## **1. Estimating the background and noise maps**
 Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object in a ROOT file.  
@@ -228,7 +228,39 @@ A sample (minimum) configuration file (_config_findExtendedSources.cfg_) is prov
 
 
 
-We apply also an additional pre-filter stage to this image, in this case a guided filter. 
+    #===================    
+    #==    MAIN       ==     
+    #===================    
+    inputFile   input.fits                    | Input image filename (ROOT or FITS)     
+    outputFile  output.root                   | Output filename for storing sources (ROOT format)    
+    DS9CatalogFile  regions.reg  1            | DS9 region file (.reg) where to store source catalog and region format (1=contour,2=ellipse)
+    saveToFile  T                             | Save results to output file (T/F)
+    saveImageToFile  F  2                     | Save image to output file: 1=input-image,2=source-residual-image,3=segmented-image (T/F,value)
+    isInteractive  F                          | Is interactive run (graphics enabled) (T/F)    
+    ##   
+    #=======================        
+    #==   SOURCE FINDING  ==     
+    #=======================    
+    searchBrightSources  F                      | Search bright sources (T/F)    
+    searchFaintSources  F                       | Search faint sources after bright source search (T/F)     
+    searchExtendedSources  T                    | Search extended sources after bright source removal (T/F)    
+    searchNestedSources  F                      | Search for nested sources inside candidates tagged as extended at first round (T/F)    
+    ##    
+    ### EXTENDED SOURCE SEARCH    
+    extendedSearchMethod  2                     | Extended source search method (1=WaveletThresholding,2=SPSegmentation,3=ChanVese)    
+    useResidualImageInExtendedSearch  F         | Use residual image (with selected sources dilated) as input for extended source search (T/F)     
+    usePreSmoothing  T                          | Use a pre-smoothing stage to filter input image for extended source search (T/F)    
+    ##   
+    ### SOURCE DEBLENDING   
+    deblendSources  F  0  6                     | Perform source deblending (T/F,curv thr, min npix)    
+    ##    
+    #==================================    
+    #==    SP SEGMENTATION OPTIONS   ==    
+    #==================================
+    spInitPars  20  1  10       | Initial SuperPixel partition pars: SIZE, REGULARIZ, MINAREA (value,value,value)    
 
+    ##    
+
+As can be seen from the config file, we applied an additional smoothing stage (in this case a guided filter) to the residual image. 
 
 
