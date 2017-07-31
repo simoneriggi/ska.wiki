@@ -121,7 +121,7 @@ Input image + Compact sources
 :-------------------------:
 <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_CompactSources.jpg' width="500" height="575">   
 
-You can also get full access to detailed source info (parameters, contours, etc) from the ROOT output file using macros, CLI, etc. Source info is stored in the `SourceInfo` ROOT tree. For example, the following code get access to all detected sources and dump main source parameters:    
+You can also get full access to detailed source info (parameters, contours, etc) from the ROOT output file using macros, CLI, etc. Source info is stored in the `SourceInfo` ROOT tree. For example, the following code gets access to all detected sources and dumps some basic source parameters:    
     
     {     
       //Open output file with source finding results    
