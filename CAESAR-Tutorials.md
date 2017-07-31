@@ -257,7 +257,21 @@ A sample (minimum) configuration file (_config_findExtendedSources.cfg_) is prov
     #==================================    
     #==    SP SEGMENTATION OPTIONS   ==    
     #==================================
-    spInitPars  20  1  10       | Initial SuperPixel partition pars: SIZE, REGULARIZ, MINAREA (value,value,value)    
+    ### SUPERPIXEL PARTITION
+    spInitPars  20  1  10            | Initial SuperPixel partition pars: SIZE, REGULARIZ, MINAREA (value,value,value)   
+    useCurvatureInSPMerging  T       | Use curvature in superpixel distance calculation (T/F)
+    ##    
+    ### SALIENCY MAP    
+    saliencyThrRatio  2.5  1.            | Saliency threshold ratio thr=<saliency>*ratio for signal and background (value)     
+    saliencyImgThrRatio  1.                | Saliency threshold ratio thr=<img>*ratio to consider salient region as significant (excess) (value)
+    saliencyResoPars  20  60  10           | Saliency reso pars min/max/step (value,value,value)    
+    saliencyNNFactor  0.2                  | Fraction of most similar neighbors used in saliency map computation (value)    
+    saliencyUseRobustPars  T               | Use robust pars in saliency map computation (T/F)    
+    saliencyUseBkgMap  T                   | Use bkg map in saliency map computation (T/F)    
+    saliencyUseNoiseMap  T                 | Use noise map in saliency map computation (T/F)    
+    saliencyUseCurvatureMap  F             | Use curvature map in saliency map computation (T/F)      
+    saliencyFilterThresholdFactor  0.7     | Saliency filter threshold in multi-reso combination (value)   
+    saliencyNormalizationMode  2           | Saliency normalization (across scales) mode (1=fixThr,2=adaptThr,3=max,4=mean) (value)     
 
     ##    
 
