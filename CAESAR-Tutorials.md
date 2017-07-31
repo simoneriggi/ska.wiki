@@ -210,4 +210,12 @@ A sample (minimum) configuration file (_config_findResidualImg.cfg_) is provided
     pointSourceMaxNPix  300                     | Max number of pixels for point-like sources (source passes point-like cut if below this threshold) (value)     
     ##    
 
+As can be seen from the configuration file, we selected in this case to search for bright sources above 10 sigmas wrt the estimated background (same settings as before) and for sources nested inside each detected source. A series of simple selection cuts are applied to each detected source to tag them as point-like. Sources tagged as point-like are dilated from the image according to the filter options specified in the config file. In this case we assumed a dilation kernel of size 21 pixels with each dilated pixel replaced by the estimated background (not randomized) corresponding to that pixel position.    
+The input image with the detected sources (point-like shown in red, compact non point-like shown in black) is shown below (left panel). Point-like sources in red are dilated from the image. The corresponding residual image is shown below in the right panel.
+
+
+Input map with filtered sources |  Residual Map (units: mJy/beam)
+:-------------------------:|:-------------------------:
+<img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_TaggedPointSources.jpg' width="300" height="268">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_ResidualImg.jpg' width="300" height="268">
+
 ## **4. Extracting extended sources**
