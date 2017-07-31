@@ -270,7 +270,7 @@ A sample (minimum) configuration file (_config_findExtendedSources.cfg_) is prov
     tagSignificantSP  T  1  0.5                 | Tag significant superpixels if fraction of significant subregions is above cut (1=saliency,2=Mahalanobis) (T/F,method,cut)    
     ##
     ### SALIENCY MAP    
-    saliencyThrRatio  2.5  1.            | Saliency threshold ratio thr=<saliency>*ratio for signal and background (value)     
+    saliencyThrRatio  2.5  1.              | Saliency threshold ratio thr=<saliency>*ratio for signal and background (value)     
     saliencyImgThrRatio  1.                | Saliency threshold ratio thr=<img>*ratio to consider salient region as significant (excess) (value)
     saliencyResoPars  20  60  10           | Saliency reso pars min/max/step (value,value,value)    
     saliencyNNFactor  0.2                  | Fraction of most similar neighbors used in saliency map computation (value)    
