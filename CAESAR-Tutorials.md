@@ -227,9 +227,49 @@ To estimate the saliency map from an input image you can use the executable _Fin
     
 A sample (minimum) configuration file (_config_findSaliencyMap.cfg_) is provided in the `config` directory: 
 
+    #===================    
+    #==    MAIN       ==     
+    #===================    
+    inputFile ResidualImgOutput.root          | Input image filename (ROOT or FITS)    
+    inputImgName  img_SourceResidual          | Input image name as stored in the ROOT file (only for ROOT file input)    
+    outputFile  SaliencyMapOutput.root        | Output filename for storing source finding info (ROOT format)    
+    saveToFile  T                             | Save results to output file (T/F)       
+    ##    
+    #====================    
+    #==   SMOOTHING    ==    
+    #====================    
+    usePreSmoothing  T             | Use a pre-smoothing stage to filter input image (T/F)
+    smoothingFilter  2             | Smoothing filter (1=gaus,2=guided) (value)     
+    guidedFilterPars  12  0.04     | Guided filter pars (radius,eps) (value,value)    
+    ##         
+    #==================================      
+    #==   SP SEGMENTATION OPTIONS    ==    
+    #==================================    
+    ## SP Generation options     
+    spInitPars  20  1  10                 | Initial SuperPixel partition pars: SIZE, REGULARIZ, MINAREA (value,value,value)     
+    useLogContrastInSPGeneration  F       | Use logarithmic contrast to generate initial partition (T/F)    
+    ##    
+    ### SALIENCY ####     
+    saliencyThrRatio  2.8  1.                    | Saliency threshold ratio thr=<saliency>*ratio (value)    
+    saliencyImgThrRatio  1.                     | Saliency threshold ratio thr=<img>*ratio to consider salient region as significant (excess) (value)     
+    saliencyResoPars  20  60  10                | Saliency reso pars min/max/step (value,value,value)     
+    saliencyUseRobustPars  F                    | Use robust pars in saliency map computation (T/F)     
+    saliencyDissExpFalloffPar  100              | Dissimilarity exponential cutoff parameters (value)    
+    saliencySpatialDistRegPar  1                | Spatial-color distance regularization par (value)    
+    saliencyUseBkgMap  T                        | Use bkg map in saliency map computation (T/F)    
+    saliencyUseNoiseMap  T                      | Use noise map in saliency map computation (T/F)    
+    saliencyUseCurvatureMap  F                  | Use curvture map in saliency map computation (T/F)    
+    saliencyNNFactor  1                         | Fraction of most similar neighbors used in saliency map computation (1=all regions) (value)
+    saliencyFilterThresholdFactor  0.7          | Saliency filter threshold in multi-reso combination (value)    
+    saliencyNormalizationMode  2                | Saliency normalization (across scales) mode (1=fixThr,2=adaptThr,3=max,4=mean) (value)     
+    ##################      
+    
+We have used the residual image computed in the previous example as input. The input image is first smoothed with a guided filter and then over-segmented in superpixels or regions. A superpixel size of 20 pixels is adopted, with a minimum number of pixels equal to 10. The superpixel regularization parameter, ruling the intensity vs spatial clustering, is set to 1 (equal weights).  
+For each region _i_ the saliency _Si_  is computed according to the following formula:    
 
+<img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SaliencyMathFormula.jpg' width="450" height="245">     
 
-<img src="http://www.sciweavers.org/tex2img.php?eq=S_%7Bi%7D%3D%201-%5Chat%7BS_%7Bi%7D%7D%20%5Cquad%5Cquad%20%20%5Chat%7BS%7D_%7Bi%7D%3D%20%20%5Cfrac%7B1%7D%7BK%7D%5Csum_%7Bj%3D1%2Ci%5Cneq%20i%7D%5E%7BK%7D%20e%5E%7B-%5Calpha%20d_%7Bij%7D%7D%2C%20%5Cquad%20d_%7Bij%7D%3D%5Cfrac%7Bd_%7Bij%7D%5E%7Bcolor%7D%7D%7B1%2Bc%2Ad_%7Bij%7D%5E%7Bspatial%7D%7D%5Cnewline%0A%0A%5Cbegin%7Bitemize%7D%0A%5Citem%20%24d_%7Bij%7D%24%3A%20dissimilarity%20measure%20between%20region%20%24i%24%20and%20%24j%24%0A%5Citem%20%24d_%7Bij%7D%5E%7Bcolor%7D%24%3A%20Distance%20between%20region%20%24i%24%20and%20%24j%24%20feature%20vectors%0A%5Citem%20%24d_%7Bij%7D%5E%7Bspatial%7D%24%3A%20Distance%20between%20centroids%20of%20regions%20%24i%24%20and%20%24j%24%20%0A%5Citem%20%24c%24%3A%20color%20vs%20spatial%20distance%20regularization%20parameter%0A%5Citem%20%24K%24%20%28%24K%5Cle%20N%24%29%3A%20number%20of%20nearest%20region%20neighbors%0A%5Citem%20%24%5Calpha%24%3A%20exponential%20cutoff%20weight%20parameter%20%20%20%0A%5Cend%7Bitemize%7D&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="S_{i}= 1-\hat{S_{i}} \quad\quad  \hat{S}_{i}=  \frac{1}{K}\sum_{j=1,i\neq i}^{K} e^{-\alpha d_{ij}}, \quad d_{ij}=\frac{d_{ij}^{color}}{1+c*d_{ij}^{spatial}}\newline\begin{itemize}\item $d_{ij}$: dissimilarity measure between region $i$ and $j$\item $d_{ij}^{color}$: Distance between region $i$ and $j$ feature vectors\item $d_{ij}^{spatial}$: Distance between centroids of regions $i$ and $j$ \item $c$: color vs spatial distance regularization parameter\item $K$ ($K\le N$): number of nearest region neighbors\item $\alpha$: exponential cutoff weight parameter   \end{itemize}" width="518" height="282" />
+This led to a single resolution saliency map, with resolution given by the superpixel area parameter (20 pixel in this case). It is possible to compute a multi-resolution saliency map that combines saliency maps at different scales. You can customized the desired scales with the _saliencyResoPars_ parameter. 
 
 ## **5. Extracting extended and diffuse sources**
 To detect the extended and diffuse sources present in the input image used as example in the previous examples we consider the residual image with compact bright sources subtracted as the input image. 
