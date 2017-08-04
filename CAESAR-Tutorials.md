@@ -362,7 +362,7 @@ A sample (minimum) configuration file (_config_findExtendedSources.cfg_) is prov
  
 As can be seen from the config file, we applied an additional smoothing stage (in this case a guided filter) to the residual image. 
 
-Segmented image |  Input map with compact and extended sources
+Segmented image |  Input map + compact + extended sources
 :-------------------------:|:-------------------------:
 <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_CompactAndExtendedSources.jpg' width="300" height="268">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_SegmentedMap.jpg' width="300" height="268">
  
