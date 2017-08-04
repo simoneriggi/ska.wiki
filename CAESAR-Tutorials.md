@@ -4,8 +4,9 @@ In this wiki section you find some guidance on how to run the examples provided 
 
 [1. Estimating the background and noise map from an input image](#1-estimating-the-background-and-noise-maps)    
 [2. Extracting compact sources present in an input image](#2-extracting-compact-sources)  
-[3. Producing a residual image from an input image with bright point-like sources filtered](#3-estimate-a-residual-image-with-bright-sources-filtered)    
-[4. Extracting extended sources present in an input image](#4-extracting-extended-and-diffuse-sources)   
+[3. Producing a residual image from an input image with bright point-like sources filtered](#3-estimate-a-residual-image-with-bright-sources-filtered)   
+[4. Estimating a saliency map from an input image](#4-estimating-the-saliency-map)    
+[5. Extracting extended sources present in an input image](#5-extracting-extended-and-diffuse-sources)   
 
 ## **1. Estimating the background and noise maps**
 Say you have a FITS image (e.g. _input.fits_) with your radio observations and you want to estimate the background and noise maps. **NB: Only single channel fits image are supported, not cubes.** It is also possible to use input images stored as CAESAR Img object in a ROOT file.  
@@ -218,7 +219,19 @@ Input map with filtered sources |  Residual Map (units: mJy/beam)
 :-------------------------:|:-------------------------:
 <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_TaggedPointSources.jpg' width="300" height="268">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_ResidualImg.jpg' width="300" height="268">
 
-## **4. Extracting extended and diffuse sources**
+## **4. Estimating the saliency map**
+The saliency filter is a key ingredient in extended source extraction with the hierarchical clustering algorithm provided in CAESAR. A properly tuned saliency map can provide a first-order image segmentation when thresholded.      
+To estimate the saliency map from an input image you can use the executable _FindSaliencyMap_ built in the main CAESAR directory:    
+
+    $ ./FindSaliencyMap --config=[config file]
+    
+A sample (minimum) configuration file (_config_findSaliencyMap.cfg_) is provided in the `config` directory: 
+
+
+
+<img src="http://www.sciweavers.org/tex2img.php?eq=S_%7Bi%7D%3D%201-%5Chat%7BS_%7Bi%7D%7D%20%5Cquad%5Cquad%20%20%5Chat%7BS%7D_%7Bi%7D%3D%20%20%5Cfrac%7B1%7D%7BK%7D%5Csum_%7Bj%3D1%2Ci%5Cneq%20i%7D%5E%7BK%7D%20e%5E%7B-%5Calpha%20d_%7Bij%7D%7D%2C%20%5Cquad%20d_%7Bij%7D%3D%5Cfrac%7Bd_%7Bij%7D%5E%7Bcolor%7D%7D%7B1%2Bc%2Ad_%7Bij%7D%5E%7Bspatial%7D%7D%5Cnewline%0A%0A%5Cbegin%7Bitemize%7D%0A%5Citem%20%24d_%7Bij%7D%24%3A%20dissimilarity%20measure%20between%20region%20%24i%24%20and%20%24j%24%0A%5Citem%20%24d_%7Bij%7D%5E%7Bcolor%7D%24%3A%20Distance%20between%20region%20%24i%24%20and%20%24j%24%20feature%20vectors%0A%5Citem%20%24d_%7Bij%7D%5E%7Bspatial%7D%24%3A%20Distance%20between%20centroids%20of%20regions%20%24i%24%20and%20%24j%24%20%0A%5Citem%20%24c%24%3A%20color%20vs%20spatial%20distance%20regularization%20parameter%0A%5Citem%20%24K%24%20%28%24K%5Cle%20N%24%29%3A%20number%20of%20nearest%20region%20neighbors%0A%5Citem%20%24%5Calpha%24%3A%20exponential%20cutoff%20weight%20parameter%20%20%20%0A%5Cend%7Bitemize%7D&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="S_{i}= 1-\hat{S_{i}} \quad\quad  \hat{S}_{i}=  \frac{1}{K}\sum_{j=1,i\neq i}^{K} e^{-\alpha d_{ij}}, \quad d_{ij}=\frac{d_{ij}^{color}}{1+c*d_{ij}^{spatial}}\newline\begin{itemize}\item $d_{ij}$: dissimilarity measure between region $i$ and $j$\item $d_{ij}^{color}$: Distance between region $i$ and $j$ feature vectors\item $d_{ij}^{spatial}$: Distance between centroids of regions $i$ and $j$ \item $c$: color vs spatial distance regularization parameter\item $K$ ($K\le N$): number of nearest region neighbors\item $\alpha$: exponential cutoff weight parameter   \end{itemize}" width="518" height="282" />
+
+## **5. Extracting extended and diffuse sources**
 To detect the extended and diffuse sources present in the input image used as example in the previous examples we consider the residual image with compact bright sources subtracted as the input image. 
 You can use the executable _FindSource_ built in the main CAESAR directory:    
 
