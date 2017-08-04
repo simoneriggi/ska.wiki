@@ -269,8 +269,10 @@ A sample (minimum) configuration file (_config_findSaliencyMap.cfg_) is provided
     
 We have used the residual image computed in the previous example as input. The input image is first smoothed with a guided filter and then over-segmented in superpixels or regions. A superpixel size of 20 pixels is adopted, with a minimum number of pixels equal to 10. The superpixel regularization parameter, ruling the intensity vs spatial clustering, is set to 1 (equal weights).  
 For each region _i_ the saliency _Si_  is computed according to the following formula:    
-
+    
+    
 <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SaliencyMathFormula.jpg' width="450" height="245">     
+    
     
 The _saliencyDissExpFalloffPar_ rules how the regions similarities are weighted in the saliency estimation. It is one of the most sensitive parameters to be tuned.  
 The _saliencySpatialDistRegPar_ balances the spatial and color dissimilarity measures in the total dissimilarity between two regions. The spatial dissimilarity was found of almost negligible impact.  
@@ -360,4 +362,8 @@ A sample (minimum) configuration file (_config_findExtendedSources.cfg_) is prov
  
 As can be seen from the config file, we applied an additional smoothing stage (in this case a guided filter) to the residual image. 
 
+Segmented image |  Input map with compact (red contours) and extended sources (green contours)
+:-------------------------:|:-------------------------:
+<img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_CompactAndExtendedSources.jpg' width="450" height="400">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_SegmentedMap.jpg' width="450" height="400">
+ 
 
