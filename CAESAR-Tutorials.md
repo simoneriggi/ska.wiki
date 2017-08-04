@@ -364,6 +364,6 @@ As can be seen from the config file, we applied an additional smoothing stage (i
 
 Segmented image |  Input map with compact (red contours) and extended sources (green contours)
 :-------------------------:|:-------------------------:
-<img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_CompactAndExtendedSources.jpg' width="450" height="400">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_SegmentedMap.jpg' width="450" height="400">
+<img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_CompactAndExtendedSources.jpg' width="300" height="268">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_SegmentedMap.jpg' width="300" height="268">
  
 
