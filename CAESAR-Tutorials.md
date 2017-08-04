@@ -284,6 +284,13 @@ It is possible to compute a multi-resolution saliency map that combines saliency
 
 It is also possible to combine to the multiresolution map additional maps like the noise, background and curvature maps, which also show a sensitivity on diffuse emission.
 
+The single-reso saliency map is shown below on the left panel. The right panel shows a multi-resolution saliency map with background and noise maps combined.
+
+Single-reso saliency |  Multi-reso saliency + bkg + noise
+:-------------------------:|:-------------------------:
+<img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_SingleResoSaliencyMap.jpg' width="300" height="268">   |  <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SCORPIO_SNRField_MultiResoSaliencyMap.jpg' width="300" height="268">
+ 
+
 
 ## **5. Extracting extended and diffuse sources**
 To detect the extended and diffuse sources present in the input image used as example in the previous examples we consider the residual image with compact bright sources subtracted as the input image. 
