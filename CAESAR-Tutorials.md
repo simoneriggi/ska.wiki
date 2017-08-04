@@ -250,26 +250,38 @@ A sample (minimum) configuration file (_config_findSaliencyMap.cfg_) is provided
     useLogContrastInSPGeneration  F       | Use logarithmic contrast to generate initial partition (T/F)    
     ##    
     ### SALIENCY ####     
-    saliencyThrRatio  2.8  1.                    | Saliency threshold ratio thr=<saliency>*ratio (value)    
-    saliencyImgThrRatio  1.                     | Saliency threshold ratio thr=<img>*ratio to consider salient region as significant (excess) (value)     
-    saliencyResoPars  20  60  10                | Saliency reso pars min/max/step (value,value,value)     
+    # SINGLE RESO PARS    
     saliencyUseRobustPars  F                    | Use robust pars in saliency map computation (T/F)     
     saliencyDissExpFalloffPar  100              | Dissimilarity exponential cutoff parameters (value)    
     saliencySpatialDistRegPar  1                | Spatial-color distance regularization par (value)    
+    saliencyNNFactor  1                         | Fraction of most similar neighbors used in saliency map computation (1=all regions) (value)    
+    # MULTI RESO PARS
+    saliencyResoPars  20  60  10                | Saliency reso pars min/max/step (value,value,value)    
+    saliencyFilterThresholdFactor  0.7          | Saliency filter threshold in multi-reso combination (value)    
+    saliencyNormalizationMode  2                | Saliency normalization (across scales) mode (1=fixThr,2=adaptThr,3=max,4=mean) (value)       
+    saliencyThrRatio  2.8  1.                    | Saliency threshold ratio thr=<saliency>*ratio (value)    
+    saliencyImgThrRatio  1.                     | Saliency threshold ratio thr=<img>*ratio to consider salient region as significant (excess) (value)      
+    # ADDITIONAL PARS
     saliencyUseBkgMap  T                        | Use bkg map in saliency map computation (T/F)    
     saliencyUseNoiseMap  T                      | Use noise map in saliency map computation (T/F)    
     saliencyUseCurvatureMap  F                  | Use curvture map in saliency map computation (T/F)    
-    saliencyNNFactor  1                         | Fraction of most similar neighbors used in saliency map computation (1=all regions) (value)
-    saliencyFilterThresholdFactor  0.7          | Saliency filter threshold in multi-reso combination (value)    
-    saliencyNormalizationMode  2                | Saliency normalization (across scales) mode (1=fixThr,2=adaptThr,3=max,4=mean) (value)     
     ##################      
     
 We have used the residual image computed in the previous example as input. The input image is first smoothed with a guided filter and then over-segmented in superpixels or regions. A superpixel size of 20 pixels is adopted, with a minimum number of pixels equal to 10. The superpixel regularization parameter, ruling the intensity vs spatial clustering, is set to 1 (equal weights).  
 For each region _i_ the saliency _Si_  is computed according to the following formula:    
 
 <img src='https://github.com/simoneriggi/ska/blob/master/caesar_old/share/SaliencyMathFormula.jpg' width="450" height="245">     
+    
+The _saliencyDissExpFalloffPar_ rules how the regions similarities are weighted in the saliency estimation. It is one of the most sensitive parameters to be tuned.  
+The _saliencySpatialDistRegPar_ balances the spatial and color dissimilarity measures in the total dissimilarity between two regions. The spatial dissimilarity was found of almost negligible impact.  
+The _saliencyUseRobustPars_ allows to use the median in place of the mean region intensity in the color dissimilarity term.   
+The _saliencyNNFactor_ allows to use all (if equal to 1) or only a fraction of the most similar regions (neighbors) in the saliency estimation of each region.
+These are basically the parameters to be used to derive the single resolution saliency map, with resolution given by the superpixel area parameter (20 pixels in this case).   
 
-This led to a single resolution saliency map, with resolution given by the superpixel area parameter (20 pixel in this case). It is possible to compute a multi-resolution saliency map that combines saliency maps at different scales. You can customized the desired scales with the _saliencyResoPars_ parameter. 
+It is possible to compute a multi-resolution saliency map that combines saliency maps at different scales. You can customize the desired scales with the _saliencyResoPars_ parameter and configure how the scales are combined with the _saliencyFilterThresholdFactor_, _saliencyNormalizationMode_, _saliencyThrRatio_ and _saliencyImgThrRatio_ parameters. 
+
+It is also possible to combine to the multiresolution map additional maps like the noise, background and curvature maps, which also show a sensitivity on diffuse emission.
+
 
 ## **5. Extracting extended and diffuse sources**
 To detect the extended and diffuse sources present in the input image used as example in the previous examples we consider the residual image with compact bright sources subtracted as the input image. 
